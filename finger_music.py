@@ -39,7 +39,7 @@ while True:
     ok, frame = cap.read()
     if not ok:
         break
-    frame = cv2.flip(frame, 1)               # mirror view
+    frame = cv2.flip(frame, 1)             
     h, w = frame.shape[:2]
 
     rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
@@ -50,7 +50,6 @@ while True:
     if result.hand_landmarks:
         lm = result.hand_landmarks[0]
         for i in range(4):
-            # finger is up if its tip is higher on screen than its joint
             is_up[i] = lm[tips[i]].y < lm[joints[i]].y
             x, y = int(lm[tips[i]].x * w), int(lm[tips[i]].y * h)
             color = (0, 255, 0) if is_up[i] else (0, 0, 255)
