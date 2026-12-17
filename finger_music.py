@@ -16,11 +16,11 @@ def make_tone(freq, dur=0.5):
     t = np.linspace(0, dur, int(44100 * dur), False)
     wave = np.sin(2 * np.pi * freq * t) * np.linspace(1, 0, len(t))
     data = (wave * 0.5 * 32767).astype(np.int16)
-    if pygame.mixer.get_init()[2] == 2:        # stereo: copy to both ears
+    if pygame.mixer.get_init()[2] == 2:        
         data = np.column_stack((data, data))
     return pygame.sndarray.make_sound(data)
 
-notes = [make_tone(f) for f in (261.63, 293.66, 329.63, 392.00)]  # C D E G
+notes = [make_tone(f) for f in (261.63, 293.66, 329.63, 392.00)] 
 names = ["Index", "Middle", "Ring", "Pinky"]
 
 tips = [8, 12, 16, 20]
