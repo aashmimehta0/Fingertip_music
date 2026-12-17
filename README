@@ -1,0 +1,30 @@
+Finger music (`finger_music.py`)
+
+Uses the webcam to track my hand and plays a different note when I raise each finger (index, middle, ring and pinky play C, D, E and G).
+
+How it works
+1. MediaPipe's hand model finds 21 points on my hand
+2. A finger counts as "up" when its tip is higher on screen than its middle joint
+3. When a finger goes up, a note is played with pygame
+
+Tools used
+Python, OpenCV, MediaPipe, pygame-ce, NumPy
+How to run
+
+1. Install the libraries:
+
+   ```
+   pip install opencv-python mediapipe pygame-ce numpy
+   ```
+
+2. Download the models and keep them in the same folder as the scripts:
+   - `face_detection_yunet_2026may.onnx` from the OpenCV Zoo (for the face blur)
+   - `hand_landmarker.task` from Google MediaPipe (for the finger music)
+3. For edge detection, put a photo named `photo.jpg` in the same folder.
+4. Run any script, for example:
+
+   ```
+   python finger_music.py
+   ```
+
+5. Press `q` in the video window to quit.
